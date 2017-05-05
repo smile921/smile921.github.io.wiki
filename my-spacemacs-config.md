@@ -1,5 +1,4 @@
-#+BEGIN_QUOTE
-
+````
 ;; -*- mode: emacs-lisp -*-
 ;; This file is loaded by Spacemacs at startup.
 ;; It must be stored in your home directory.
@@ -349,5 +348,4 @@ you should place your code here."
  ;; If there is more than one, they won't work right.
  )
 
-
-#+END_QUOTE
+````
