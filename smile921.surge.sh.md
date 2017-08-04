@@ -1,4 +1,4 @@
-#  用 canvas 画图演示之一
+#  把玩用 canvas 画图演示之一
 ## Live Demo
 <http://smile921.surge.sh>
 ## 代码
