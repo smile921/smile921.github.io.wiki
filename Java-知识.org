@@ -1,0 +1,138 @@
+* 怎样才是一个基础水平的Java程序员呢？
+
++ 熟悉常用的数据结构，包括数组，链表，树，哈希表等。
++ 熟悉结构化编程和面向对象编程。
++ 能够阅读UML设计图，根据UML语义进行编码
++ 了解RDBMS和SQL的使用，包括DDL和DML，理解数据库事务（ACID），锁和死锁。
++ 熟悉Java语法特性，正确理解多线程，同步，临界区，线程安全，异常，泛型等。
++ 了解常用的Java库，比如java.lang，java.io，java.net，java.util，java.sql，javax.xml
+  + [ ] java.lang
+    - [ ] ** StringBuilder append,insert , 一般比string buffer 快，有一定的容量，类似于ArrayList 可以自动增长容量，非线程安全。 
+    - [ ] ** StringBuffer  区别于StringBuilder的是 线程安全，单线程下可能会比StringBuilder 慢。
+    - [ ] java.lang.Void   是 void的封装，不可继承不可实例化，可以用在泛型或者反射 ， eg. Map<String,Void> , Future<Void>
+    - [ ] StackOverflowError,OutofMemoryError,InternalError,ZipError,UnknownEror 都是 VirtualMachineError ,都在java.lang包下
+    - [ ] NullPointerException,SecurityException,UnsupportedOperationException,TypeNotPresentException,IndexOutofBoundException,StringIndexOutofBoundException,IllegalArgumentException,ReflectiveOperationException,NosuchMethodException,NumberFormatException,NosuchFieldException,ArithmeticException 都是 RuntimeException 在 java.lang包下
+    - [ ] Boolean Character Short Long Integer Double Byte Float Void
+    - [ ] ThreadLocal 线程第一次调用时生成一个threadId ，在线程结束之前，线程隐式的有一个指向threadLocal的引用。get set 直接会写入到 ThreadLocalMap 中
+    - [ ] Thread
+    - [ ] + default (即缺省，什么也不写）: 在同一包内可见，不使用任何修饰符。使用对象：类、接口、变量、方法。
+      + private : 在同一类内可见。使用对象：变量、方法。 注意：不能修饰类（外部类）
+      + public : 对所有类可见。使用对象：类、接口、变量、方法
+      + protected : 对同一包内的类和所有子类可见。使用对象：变量、方法。 注意：不能修饰类（外部类）
+      + 
+  + [ ] java.io
+  + [ ] java.net
+  + [ ] java.util
+    + [ ] concurrent
+      + Semaphore 信号量，控制并发量
+  + [ ] java.sql
+  + [ ] javax.xml
++ 能够看懂中英文javadoc，快速上手新的类库和框架。
++ 熟悉Java Web编程，如Servlet，Spring，以及ORM框架。
++ 熟练使用Java IDE如eclipse，尤其是能够调试错误。
++ 会使用构建工具如Ant，Maven构建项目。
++ 会使用JUnit开发单元测试用例，能够使用代码覆盖率工具如EMMA检查测试的覆盖率
++ 如果能够使用代码调优工具提升代码性能更好
++ 如果能够使用静态检查工具如PMD检查代码中的问题会更好
++ 如果能够了解JVM的机制，如垃圾回收，类加载会更好
+
+* 怎样才是一个进阶水平的Java程序员呢？
+
++ 掌握面向对象的需求分析和设计
++ 理解SOLID原则，理解常用设计模式，熟练掌握重构
++ 理解面向服务的架构
++ 理解Linux操作系统的一些概念，比如内核空间，用户空间，系统调用，命名管道，Unix Domain Socket，
++ 熟悉Linux下命令行工具。
++ 深入理解进程，线程。
++ 了解Java内存模型
++ 了解Java的并发包，如锁，读写锁，Barrier，Executer和Future
++ 了解Java 8的Lambda表达式和Streaming API
++ 理解TCP/IP协议族
++ 理解HTTP协议和REST API
++ 理解多路复用和非阻塞IO
++ 熟悉Socket编程，能够使用网络框架如netty开发服务端程序
++ 掌握RPC框架的使用，比如RMI，Thrift，Dubbo
++ 掌握消息队列的使用，如JMS，ActiveMQ等
++ 掌握分布式缓存如memcache，Redis的使用
++ 了解代理和负载均衡如Nginx的使用
++ 熟悉分布式KV存储如zookeeper，etcd等，理解选主和分布式锁
++ 会使用Mock框架进行单元测试
++ 了解性能方面的知识，如吞吐量和时延。
++ 能够进行执行性能测试，收集性能数据并进行分析。
++ 了解安全性相关的知识，比如私密性（加密和解密），完整性（消息认证），不可否认性（签名和验签），身份认 
++ 证，授权，传输层安全（如SSL/TLS），数字证书和PKI体系
++ 了解可用性相关的知识（，如可用性指标，如MTBF，MTTR，和高可用的实现，如主备。双活，负载均衡
++ 了解容错性，容灾和故障转移
+* 接口流量限流
+** 每个API接口都是有访问上限的,当访问频率或者并发量超过其承受范围时候,我们就必须考虑限流来保证接口的可用性或者降级可用性.即接口也需要安装上保险丝,以防止非预期的请求对系统压力过大而引起的系统瘫痪.
+
++ 漏桶算法
+  漏桶(Leaky Bucket)算法思路很简单,水(请求)先进入到漏桶里,漏桶以一定的速度出水(接口有响应速率),当水流入速度过大会直接溢出(访问频率超过接口响应速率),然后就拒绝请求,可以看出漏桶算法能强行限制数据的传输速率
++ 令牌桶算法
+  令牌桶算法(Token Bucket)和 Leaky Bucket 效果一样但方向相反的算法,更加容易理解.随着时间流逝,系统会按恒定1/QPS时间间隔(如果QPS=100,则间隔是10ms)往桶里加入Token(想象和漏洞漏水相反,有个水龙头在不断的加水),如果桶已经满了就不再加了.新请求来临时,会各自拿走一个Token,如果没有Token可拿了就阻塞或者拒绝服务.
++ 令牌桶的另外一个好处是可以方便的改变速度. 一旦需要提高速率,则按需提高放入桶中的令牌的速率. 一般会定时(比如100毫秒)往桶中增加一定数量的令牌, 有些变种算法则实时的计算应该增加的令牌的数量.
++ Guava 有实现 RateLimiter 做限流使用，待研究 [[https://github.com/springside/springside4/wiki/Rate-Limiter][参考Springside RateLimiter WIKI]] .
+** 如何来确保你写的模块或方法是高质量的呢？
+ + 可读性：代码是否可读易读，对于一个团队来说，编码标准是否一致，编码风格是否一致；
+ + 功能性：代码正确得实现了业务逻辑；
+ + 可维护性：代码逻辑是有层次的，是容易修改的；
+ + 高效性：代码实现在时间和空间的使用上是高效的；
+* GC机制
+*** 要准确理解Java的垃圾回收机制，就要从：“什么时候”，“对什么东西”，“做了什么”三个方面来具体分析。
++ 第一：“什么时候”即就是GC触发的条件。GC触发的条件有两种。
+  + （1）程序调用System.gc时可以触发；
+  + （2）系统自身来决定GC触发的时机。
+系统判断GC触发的依据：根据Eden区和From Space区的内存大小来决定。当内存大小不足时，则会启动GC线程并停止应用线程。
++ 第二：“对什么东西”笼统的认为是Java对象并没有错。但是准确来讲，GC操作的对象分为：通过可达性分析法无法搜索到的对象和可以搜索到的对象。对于搜索不到的方法进行标记。
++ 第三：“做了什么”最浅显的理解为释放对象。但是从GC的底层机制可以看出，对于可以搜索到的对象进行复制操作，对于搜索不到的对象，调用finalize()方法进行释放。
+具体过程：当GC线程启动时，会通过可达性分析法把Eden区和From Space区的存活对象复制到To Space区，然后把Eden Space和From Space区的对象释放掉。当GC轮训扫描To Space区一定次数后，把依然存活的对象复制到老年代，然后释放To Space区的对象。
+对于用可达性分析法搜索不到的对象，GC并不一定会回收该对象。要完全回收一个对象，至少需要经过两次标记的过程。
++ 第一次标记：对于一个没有其他引用的对象，筛选该对象是否有必要执行finalize()方法，如果没有执行必要，则意味可直接回收。（筛选依据：是否复写或执行过finalize()方法；因为finalize方法只能被执行一次）。
++ 第二次标记：如果被筛选判定位有必要执行，则会放入FQueue队列，并自动创建一个低优先级的finalize线程来执行释放操作。如果在一个对象释放前被其他对象引用，则该对象会被移除FQueue队列。
+** Full GC 触发条件
++ 1. Full GC定义是相对明确的，就是针对整个新生代、老生代、元空间（metaspace，java8以上版本取代perm gen）的全局范围的GC；
++ 2. Minor GC和Major GC是俗称，在Hotspot JVM实现的Serial GC, Parallel GC, CMS, G1 GC中大致可以对应到某个Young GC和Old GC算法组合；
++ 3. 最重要是搞明白上述Hotspot JVM实现中几种GC算法组合到底包含了什么。
+  + 3.1 Serial GC算法：Serial Young GC ＋ Serial Old GC （敲黑板！敲黑板！敲黑板！实际上它是全局范围的Full GC）；
+  + 3.2 Parallel GC算法：Parallel Young GC ＋ 非并行的PS MarkSweep GC / 并行的Parallel Old GC（敲黑板！敲黑板！敲黑板！这俩实际上也是全局范围的Full GC），选PS MarkSweep GC 还是 Parallel Old GC 由参数UseParallelOldGC来控制；
+  + 3.3 CMS算法：ParNew（Young）GC + CMS（Old）GC （piggyback on ParNew的结果／老生代存活下来的object只做记录，不做compaction）＋ Full GC for CMS算法（应对核心的CMS GC某些时候的不赶趟，开销很大）；
+  + 3.4 G1 GC：Young GC + mixed GC（新生代，再加上部分老生代）＋ Full GC for G1 GC算法（应对G1 GC算法某些时候的不赶趟，开销很大）；
++ 4. 搞清楚了上面这些组合，我们再来看看各类GC算法的触发条件。简单说，触发条件就是某GC算法对应区域满了，或是预测快满了。比如，
+  + 4.1 各种Young GC的触发原因都是eden区满了；
+  + 4.2 Serial Old GC／PS MarkSweep GC／Parallel Old GC的触发则是在要执行Young GC时候预测其promote的object的总size超过老生代剩余size；
+  + 4.3 CMS GC的initial marking的触发条件是老生代使用比率超过某值；
+  + 4.4 G1 GC的initial marking的触发条件是Heap使用比率超过某值，跟4.3 heuristics 类似；
+  + 4.5 Full GC for CMS算法和Full GC for G1 GC算法的触发原因很明显，就是4.3 和 4.4 的fancy算法不赶趟了，只能全局范围大搞一次GC了（相信我，这很慢！这很慢！这很慢！）；
++ 5 题主说的 “Full GC会先触发一次Minor GC” － 指的应该是
+  + 5.1 （说错了，我删了）
+  + 5.2 PS MarkSweep GC／Parallel Old GC（Full GC）之前会跑一次Parallel Young GC；原因就是减轻Full GC 的负担。
+
+针对HotSpot VM的实现，它里面的GC其实准确分类只有两大种：
++ Partial GC：并不收集整个GC堆的模式
+  + Young GC：只收集young gen的GC
+  + Old GC：只收集old gen的GC。只有CMS的concurrent collection是这个模式
++ Mixed GC：收集整个young gen以及部分old gen的GC。只有G1有这个模式Full GC：收集整个堆，包括young gen、old gen、perm gen（如果存在的话）等所有部分的模式。
++ Major GC通常是跟full GC是等价的，收集整个GC堆。但因为HotSpot VM发展了这么多年，外界对各种名词的解读已经完全混乱了，当有人说“major GC”的时候一定要问清楚他想要指的是上面的full GC还是old GC。
++ 最简单的分代式GC策略，按HotSpot VM的serial GC的实现来看，触发条件是：young GC：当young gen中的eden区分配满的时候触发。注意young GC中有部分存活对象会晋升到old gen，所以young GC后old gen的占用量通常会有所升高。
++ full GC：当准备要触发一次young GC时，如果发现统计数据说之前young GC的平均晋升大小比目前old gen剩余的空间大，则不会触发young GC而是转为触发full GC（因为HotSpot VM的GC里，除了CMS的concurrent collection之外，其它能收集old gen的GC都会同时收集整个GC堆，
+  包括young gen，所以不需要事先触发一次单独的young GC）；或者，如果有perm gen的话，要在perm gen分配空间但已经没有足够空间时，也要触发一次full GC；
+  或者System.gc()、heap dump带GC，默认也是触发full GC。HotSpot VM里其它非并发GC的触发条件复杂一些，不过大致的原理与上面说的其实一样。
+  当然也总有例外。Parallel Scavenge（-XX:+UseParallelGC）框架下，默认是在要触发full GC前先执行一次young GC，并且两次GC之间能让应用程序稍微运行一小下，以期降低full GC的暂停时间（因为young GC会尽量清理了young gen的死对象，减少了full GC的工作量）。
+  控制这个行为的VM参数是-XX:+ScavengeBeforeFullGC。这是HotSpot VM里的奇葩嗯。可跳传送门围观：JVM full GC的奇怪现象，求解惑？ - RednaxelaFX 的回答并发GC的触发条件就不太一样。以CMS GC为例，它主要是定时去检查old gen的使用量
+  ，当使用量超过了触发比例就会启动一次CMS GC，对old gen做并发收集
+
+** 内存划分
++ 程序计数器：线程私有。是一块较小的内存，是当前线程所执行的字节码的行号指示器。是Java虚拟机规范中唯一没有规定OOM（OutOfMemoryError）的区域。
++ Java栈：线程私有。生命周期和线程相同。是Java方法执行的内存模型。执行每个方法都会创建一个栈帧，用于存储局部变量和操作数（对象引用）。局部变量所需要的内存空间大小在编译期间完成分配。所以栈帧的大小不会改变。存在两种异常情况：
+若线程请求深度大于栈的深度，抛StackOverflowError。若栈在动态扩展时无法请求足够内存，抛OOM。
++ Java堆：所有线程共享。虚拟机启动时创建。存放对象实力和数组。所占内存最大。分为新生代（Young区），老年代（Old区）。新生代分Eden区，Servior区。Servior区又分为From space区和To Space区。Eden区和Servior区的内存比为8:1。 当扩展内存大于可用内存，抛OOM。
++ 方法区：所有线程共享。用于存储已被虚拟机加载的类信息、常量、静态变量等数据。又称为非堆（Non – Heap）。方法区又称“永久代”。GC很少在这个区域进行，但不代表不会回收。这个区域回收目标主要是针对常量池的回收和对类型的卸载。当内存申请大于实际可用内存，抛OOM。
++ 本地方法栈：线程私有。与Java栈类似，但是不是为Java方法（字节码）服务，而是为本地非Java方法服务。也会抛StackOverflowError和OOM。
+**  Minor GC ，Full GC 触发条件
+**** Minor GC触发条件：当Eden区满时，触发Minor GC。
+**** Full GC触发条件：
++（1）调用System.gc时，系统建议执行Full GC，但是不必然执行
++（2）老年代空间不足
++（3）方法去空间不足
++（4）通过Minor GC后进入老年代的平均大小大于老年代的可用内存
++（5）由Eden区、From Space区向To Space区复制时，对象大小大于To Space可用内存，则把该对象转存到老年代，且老年代的可用内存小于该对象大小
